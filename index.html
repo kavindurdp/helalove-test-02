@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helalove - Your Sinhala Virtual Companion</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Setup Screen -->
+    <div id="setup-screen" class="screen active">
+        <div class="setup-container">
+            <div class="logo-area">
+                <h1>Helalove ❤️</h1>
+                <p>Oyaage virtual sahakaruwa/sahakari...</p>
+            </div>
+            
+            <form id="setup-form">
+                <div class="form-group">
+                    <label>Oyage Nama (Your Name)</label>
+                    <input type="text" id="user-name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Companion Gender</label>
+                    <div class="options-grid">
+                        <label class="option-card">
+                            <input type="radio" name="gender" value="female" checked>
+                            <span class="card-content">
+                                <i class="ri-women-line"></i>
+                                Girlfriend
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="gender" value="male">
+                            <span class="card-content">
+                                <i class="ri-men-line"></i>
+                                Boyfriend
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Companion Name</label>
+                    <input type="text" id="companion-name" placeholder="e.g. Amaya, Kasun..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>Personality</label>
+                    <select id="personality">
+                        <option value="caring">Caring & Sweet (Aadaren Inna)</option>
+                        <option value="playful">Playful & Funny (Wihilu Tahalu)</option>
+                        <option value="shy">Shy & Cute (Lajja Baya)</option>
+                        <option value="confident">Confident & Smart (Buddhimath)</option>
+                        <option value="emotional">Emotional & Deep (Hangeebara)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Romance Level</label>
+                    <div class="slider-group">
+                        <input type="range" id="romance-level" min="1" max="2" step="1" value="1">
+                        <div class="range-labels">
+                            <span>Light 🌸</span>
+                            <span>Moderate ❤️</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Start Chatting</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div id="chat-screen" class="screen">
+        <header class="chat-header">
+            <div class="back-btn" id="logout-btn"><i class="ri-arrow-left-s-line"></i></div>
+            <div class="profile-info">
+                <div class="avatar-circle">
+                    <img id="header-avatar" src="assets/avatar-female.png" alt="Companion">
+                    <span class="online-dot"></span>
+                </div>
+                <div class="text-info">
+                    <h2 id="header-name">Amaya</h2>
+                    <span class="status">Online</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle"><i class="ri-moon-line"></i></button>
+                <button id="clear-chat-btn"><i class="ri-delete-bin-line"></i></button>
+            </div>
+        </header>
+
+        <main class="chat-area" id="chat-container">
+            <!-- Messages will appear here -->
+            <div class="message ai" data-time="Just now">
+                <div class="bubble">
+                    <p>Ayubowan! Kohomada ithin? 🌸</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="chat-input-area">
+            <button class="emoji-btn"><i class="ri-emotion-happy-line"></i></button>
+            <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+            <button id="send-btn"><i class="ri-send-plane-fill"></i></button>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
